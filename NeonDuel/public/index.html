@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Neon Duel · Đấu trường pixel</title><link rel="stylesheet" href="/style.css"></head>
+<body><main id="cabinet">
+<canvas id="arena" width="768" height="432" aria-label="Võ đài trên sân thượng"></canvas>
+<div class="hud" hidden>
+  <div class="fighter-strip"><img id="face0" alt=""><div class="gauges"><b id="name0"></b><meter id="hp0" aria-label="Máu người chơi 1" max="100" value="100"></meter><meter class="power" id="power0" aria-label="Hồi chiêu người chơi 1" max="75" value="75"></meter></div></div>
+  <div class="time"><output id="clock" aria-label="Thời gian còn lại">60</output><button id="pause">Tạm dừng</button></div>
+  <div class="fighter-strip rival"><img id="face1" alt=""><div class="gauges"><b id="name1"></b><meter id="hp1" aria-label="Máu người chơi 2" max="100" value="100"></meter><meter class="power" id="power1" aria-label="Hồi chiêu người chơi 2" max="75" value="75"></meter></div></div>
+</div>
+<div id="pauseMenu" hidden><section><h2 id="pauseTitle"></h2><p id="pauseInfo"></p><button id="resume">Tiếp tục</button><button id="exitPause">Rời trận</button></section></div>
+<section id="panel"><div class="art"><img id="portrait" src="/rex.png" alt=""></div><article><small id="eyebrow">ĐẤU TRƯỜNG PIXEL</small><h1 id="title">NEON DUEL</h1><p id="msg"></p><div id="roster"></div><div id="links"></div><div id="buttons"></div></article></section>
+<div id="round" hidden></div><div id="role"></div><button id="quit" hidden>Rời trận</button>
+<div class="pad" hidden>
+  <div id="stick" role="group" aria-label="Cần điều hướng: kéo ngang để di chuyển, kéo xuống để đỡ"><i aria-hidden="true"></i><span id="thumb"></span></div>
+  <button class="jump" data-key="4" aria-keyshortcuts="Space" aria-label="Nhảy, phím Space">Nhảy<small>Space</small></button>
+  <div class="diamond" aria-label="Nút giao đấu">
+    <button data-key="64" aria-label="Chiêu riêng"><b>I</b><small id="spStatus">Chiêu</small></button>
+    <button data-key="8" aria-label="Đấm"><b>J</b><small>Đấm</small></button>
+    <button data-key="16" aria-label="Đỡ"><b>K</b><small>Đỡ</small></button>
+    <button data-key="32" aria-label="Đá"><b>L</b><small>Đá</small></button>
+  </div>
+</div>
+<footer>A / D di chuyển · Space nhảy · J đấm · L đá · K đỡ · I chiêu riêng</footer>
+</main><aside id="rotate"><strong>Xoay ngang điện thoại</strong><p>Hai tay cầm hai bên để di chuyển và ra đòn.</p></aside><script src="/arena.js"></script><script src="/motion.js"></script><script src="/client.js"></script></body></html>

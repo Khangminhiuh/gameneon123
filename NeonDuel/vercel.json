@@ -1,0 +1,23 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/create",
+      "destination": "https://neon-duel-khang.engagingshrew2.chatgpt.site/create"
+    },
+    {
+      "source": "/join",
+      "destination": "https://neon-duel-khang.engagingshrew2.chatgpt.site/join"
+    },
+    {
+      "source": "/sync",
+      "destination": "https://neon-duel-khang.engagingshrew2.chatgpt.site/sync"
+    },
+    {
+      "source": "/leave",
+      "destination": "https://neon-duel-khang.engagingshrew2.chatgpt.site/leave"
+    }
+  ]
+}
