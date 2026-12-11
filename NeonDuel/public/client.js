@@ -112,8 +112,26 @@ function specialEffect(p){
   const elapsed=move.duration-p.swing, age=move.impact-p.swing;
   const charging=age<0;
   const release=age>=0 && age<=5;
+  if(p.id==='muteki'){
+    const hit=[22,16,10].find(t=>p.swing<=t+1 && p.swing>=t-2);
+    if(hit){
+      const hue=hit===22?'#59edff':hit===16?'#fa62cf':'#fcdf4d';
+      for(let n=0;n<4;n++)box(8+n*6,-28-n*2,10,2,hue);
+      box(36,-39,2,11,'#fff8af');box(32,-35,10,2,'#fff8af');
+    }else if(charging){box(-13,-55+(elapsed%5),2,6,'#ffd849');box(-15,-53+(elapsed%5),6,2,'#fff4a8')}
+    return;
+  }
   if(!charging && !release) return;
   switch(p.id){
+    case 'gaim': {
+      const sweep=charging?.18:Math.min(1,(age+2)/5);
+      for(let n=0;n<=Math.round(28*sweep);n++){
+        const rad=-1.38+n*.082;
+        box(11+Math.cos(rad)*34,-29+Math.sin(rad)*30,4,3,'#ff941e');
+        if(n%4===0)box(11+Math.cos(rad)*30,-29+Math.sin(rad)*26,3,2,'#fff1a4');
+      }
+      break;
+    }
     case 'miku':
       for(let n=0;n<3;n++){
         const x=charging?-5-n*5:9+age*2+n*6, y=-24-n*5;
@@ -160,6 +178,7 @@ function drawFighter(p,i) {
   if(!img.complete || !img.naturalWidth) return;
   const active=p.swing>=7 && p.swing<=10;
   const frame=fighterFrame(p,performance.now());
+  const cell=img.naturalHeight;
   const accent=id==='miku'?'#60ffed':'#ffa24c';
   box(x-14,143,28,2,'#16111a');
   ctx.save();
@@ -167,7 +186,10 @@ function drawFighter(p,i) {
   ctx.scale(dir,1);
   if(i && game.players[0].id===id) ctx.filter='hue-rotate(80deg)';
   if(p.flash) ctx.filter='brightness(1.6)';
-  ctx.drawImage(img,frame*80,0,80,80,-36,-75,80,80);
+  if(id==='muteki' && p.attack==='special' && p.swing>=8 && p.swing<=23){
+    ctx.save();ctx.globalAlpha=.38;ctx.drawImage(img,19*cell,0,cell,cell,-46,-77,80,80);ctx.restore();
+  }
+  ctx.drawImage(img,frame*cell,0,cell,cell,-36,-75,80,80);
   if(p.swing && p.attack==='special'){
     specialEffect(p);
   }else if(active){

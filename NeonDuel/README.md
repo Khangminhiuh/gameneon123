@@ -45,6 +45,6 @@ Mở http://localhost:8080. Không cần cài thư viện npm. Máy chủ thử 
 
 Bản online dùng Worker và cơ sở dữ liệu D1 với binding DB. Khi tự host trên nền tảng tương thích, tạo binding DB và áp dụng drizzle/0000_rooms.sql trước khi triển khai Worker do npm run build tạo ra.
 
-## Deploy Vercel
+## Kamen Rider
 
-Chọn thư mục chứa vercel.json làm Root Directory. Vercel phục vụ giao diện từ public và chuyển bốn API phòng đấu đến máy chủ Neon Duel. Giữ nguyên public, vercel.json và địa chỉ máy chủ khi upload.
+Ex-Aid Muteki dùng Hyper Critical Sparking (3 + 4 + 5 sát thương, hồi 4,4 giây). Gaim dùng Orange Squash với Daidaimaru (13 sát thương, hồi 4,1 giây). Nhấn I hoặc nút chiêu trên màn hình.

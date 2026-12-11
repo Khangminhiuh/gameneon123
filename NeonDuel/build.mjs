@@ -4,7 +4,7 @@ const assets={};
 for(const [name,type] of Object.entries({'index.html':'text/html','client.js':'text/javascript','motion.js':'text/javascript','arena.js':'text/javascript','style.css':'text/css'})) {
   assets['/'+name]=[read('public/'+name),type];
 }
-for(const id of ['miku','rex','naruto','faker'].flatMap(name=>[name,name+'-frames',name+'-face'])) {
+for(const id of ['miku','rex','naruto','faker','muteki','gaim'].flatMap(name=>[name,name+'-frames',name+'-face'])) {
   assets['/'+id+'.png']=[readFileSync('public/'+id+'.png').toString('base64'),'image/png'];
 }
 assets['/']=assets['/index.html'];

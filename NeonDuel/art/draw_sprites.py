@@ -1,7 +1,10 @@
 """Draw original 80x80 indexed-grid frames. Run with Python and Pillow."""
 from pathlib import Path
+import rider_art
 from math import hypot
 from PIL import Image, ImageDraw
+
+
 
 OUT = Path(__file__).resolve().parents[1] / 'public'
 INK='#161723'
@@ -28,6 +31,16 @@ POSES=[
 # Each polygon is a flat cluster of pixels; coordinates are relative to the hip.
 # Offsets and joint coordinates for anticipation, wind-up, contact and recovery.
 SPECIAL_POSES = {
+    'muteki': [
+        (-2,3,(-8,10),(-15,24),(10,3),(6,12),(-9,6),(-3,0),(10,4),(7,-3)),
+        (-1,-2,(-9,9),(-13,23),(13,-2),(9,8),(-10,6),(-5,2),(12,1),(11,-5)),
+        (3,-2,(-8,9),(-15,24),(14,-4),(31,-8),(-12,9),(-17,7),(12,1),(7,-4)),
+        (0,2,(-10,11),(-18,25),(11,8),(15,25),(-9,7),(-5,2),(12,5),(13,0))],
+    'gaim': [
+        (-2,1,(-10,11),(-18,26),(10,9),(15,26),(-9,8),(-2,3),(11,0),(8,-7)),
+        (-2,2,(-10,10),(-17,25),(11,9),(15,25),(-10,7),(-3,4),(8,-5),(6,-14)),
+        (2,3,(-12,11),(-21,24),(13,7),(18,24),(-11,6),(-9,4),(12,5),(18,7)),
+        (0,1,(-10,11),(-18,26),(12,9),(16,26),(-9,7),(-3,3),(10,8),(15,9))],
     'miku': [
         (-3,3,(-10,11),(-17,24),(8,8),(13,24),(-10,7),(-15,10),(8,4),(4,0)),
         (1,4,(-12,8),(-21,23),(10,9),(13,23),(-14,3),(-19,1),(7,5),(10,2)),
@@ -80,12 +93,20 @@ def draw_frame(who, pose, showcase=False):
         poly(color,at(0,r1*.6),at(.18,r1),at(1,r2),at(1,-r2),at(.18,-r1),at(0,-r1*.6),border=INK)
         poly(highlight,at(.12,-r1*.38),at(.22,-r1*.72),at(.80,-r2*.6),at(.68,-r2*.08))
 
+    rider=who in ('muteki','gaim')
+    muteki=who=='muteki'
+    if rider:
+        wine,red,coral=(rider_art.BRONZE,rider_art.GOLD,rider_art.IVORY) if muteki else (rider_art.NAVY,rider_art.BLUE,'#7288a0')
+
     def leg(i):
         knee,foot=joints[i:i+2]
         knee=(round(knee[0]*.8),round(knee[1]*.70))
         foot=(round(foot[0]*(1.02 if pose==14 and i else .76)),round(foot[1]*.70))
         segment((3 if i else -4,0),knee,5.2,3.6,sea if miku else wine,aqua if miku else red)
         segment(knee,foot,3.5,5.5,silver if miku else dark,white if miku else grey)
+        if rider:
+            rider_art.greave(muteki,knee,foot,segment,poly,line)
+            return
         if naruto or faker:
             segment((3 if i else -4,0),knee,5.2,3.6,orange if naruto else inkblue,rust if naruto else fabric)
             segment(knee,foot,4,3,rust if naruto else inkblue,orange if naruto else fabric)
@@ -125,6 +146,10 @@ def draw_frame(who, pose, showcase=False):
             if faker and showcase and i==6:
                 line(skin,(x+2,y-1),(x+4,y-7),width=2)
             return
+        if rider:
+            rider_art.armour_arm(muteki,shoulder,e,h,segment,poly,line)
+        if who=='gaim' and i==6:
+            rider_art.saber(pose,h,poly,line)
         x,y=h
         poly(dark if miku else wine,(x-4,y-2),(x-1,y-4),(x+3,y-3),(x+5,y-1),(x+5,y+3),(x+1,y+4),(x-3,y+3),border=INK)
         poly(silver if miku else red,(x-2,y-2),(x+2,y-2),(x+3,y),(x,y+1),(x-2,y))
@@ -143,6 +168,8 @@ def draw_frame(who, pose, showcase=False):
         drift=(pose%3)-1
         line(inkblue,(-8,-32),(-17,-30),(-23,-33+drift),(-29,-31+drift),width=2)
         line(inkblue,(-8,-31),(-16,-27),(-22,-28+drift),(-25,-26+drift),width=2)
+    if muteki:
+        rider_art.mane(pose,poly)
     leg(0);arm(4);leg(2)
     if miku:
         poly(grey,(-8,-17),(2,-19),(8,-15),(9,-9),(7,-4),(9,4),(1,5),(-3,3),(-9,4),(-8,-4),(-10,-10),border=INK)
@@ -169,6 +196,15 @@ def draw_frame(who, pose, showcase=False):
         poly(dark,(1,-15),(6,-15),(7,-11),(3,-5),(-3,-2),(-3,-5))
         line(coral,(-7,-13),(-4,-15),(-1,-14),width=2)
         line(grey,(-6,0),(6,-2),width=2)
+    if rider:
+        rider_art.cuirass(muteki,poly,line)
+    if rider:
+        if muteki:
+            rider_art.muteki_mask(poly,line)
+        else:
+            rider_art.gaim_mask(poly,line)
+        arm(6)
+        return im
     arm(6)
     # Narrow three-quarter jaw. The warm contour softens the transition into hair.
     jaw = [(-8,-32),(-5,-35),(5,-35),(9,-31),(9,-27),(9,-25),
@@ -238,10 +274,11 @@ def draw_frame(who, pose, showcase=False):
         line(dark,(-9,-29),(-3,-30),(6,-31),width=2)
     return im
 
-for who in ('miku','rex','naruto','faker'):
-    atlas=Image.new('RGBA',(80*(len(POSES)+len(SPECIAL_POSES[who])),80))
+for who in ('miku','rex','naruto','faker','muteki','gaim'):
+    cell=80
+    atlas=Image.new('RGBA',(cell*(len(POSES)+len(SPECIAL_POSES[who])),cell))
     for i in range(len(POSES)+len(SPECIAL_POSES[who])):
-        atlas.paste(draw_frame(who,i),(i*80,0))
+        atlas.paste(draw_frame(who,i),(i*cell,0))
     atlas.save(OUT/(who+'-frames.png'),optimize=True)
     idle=draw_frame(who,0,showcase=True)
     idle.crop(idle.getbbox()).save(OUT/(who+'.png'),optimize=True)
